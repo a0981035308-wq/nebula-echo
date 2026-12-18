@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星音漫遊 · Nebula Echo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Noto+Serif+TC:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=26">
+</head>
+<body>
+<div id="cosmos"><div class="sky-day"></div><div class="sky-night" id="sky-night"></div></div>
+<canvas id="bg-dust"></canvas>
+<canvas id="warp-cv"></canvas>
+<div id="jump-hud">
+  <div class="jump-title">穿越星海</div>
+  <div class="jump-song" id="jump-song"></div>
+  <div class="jump-bar"><div class="jump-fill" id="jump-fill"></div></div>
+</div>
+<button id="gate">點一下畫面，讓音樂響起</button>
+<div id="orbit">
+  <div class="ring r1"><span class="dot d1"></span></div>
+  <div class="ring r2"><span class="dot d2"></span><span class="dot d3"></span></div>
+  <div class="ring r3"></div>
+  <div class="center-core"></div>
+</div>
+<div id="home">
+  <span class="tag">ORBITAL SOUND EXPERIENCE</span>
+  <h1>星音<em>漫遊</em></h1>
+  <p class="desc">聲音與星光交織的沉浸式聲波實驗室，跟隨頻率軌跡，探索無垠的宇宙旋律。</p>
+  <div class="player-card">
+    <div class="player-top">
+      <div class="vinyl-disc" id="vinyl-disc">
+        <div class="vinyl-inner"></div>
+      </div>
+      <div class="info">
+        <div class="title-row">
+          <span class="live-dot" id="live-dot"></span>
+          <span class="title">星河夜航 · Starlit Drift</span>
+        </div>
+        <div class="sub" id="status">44.1 kHz · 立體聲 · 運作中</div>
+      </div>
+      <span class="time" id="time">00:00 / 00:32</span>
+      <button id="play-btn" title="播放 / 暫停">⏸</button>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="wave-box">
+      <canvas id="wave" width="520" height="54"></canvas>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="enter-btn" class="enter-btn">
+      <span class="pulse-ring"></span>
+      <span class="btn-icon">✦</span>
+      <span>啟動星門躍遷</span>
+      <span class="btn-arrow">→</span>
+    </button>
+    <div class="telemetry" id="telemetry">PHASE: DAYLIGHT ORBIT · 440.0 Hz</div>
+  </div>
+</div>
+<div id="credit">
+  <div class="cr-team">第五組</div>
+  <div class="cr-list">
+    <span>1151803 余宜璇</span><span>1141845 阮氏美緣</span><span>1151820 杜欣瑜</span><span>1141846 何氏琪英</span><span>1151843 阮裴燕兒</span>
+  </div>
+</div>
+<div id="next">
+  <div class="nebula-clouds"></div>
+  <canvas id="sky-cv"></canvas>
+  <canvas id="flora-cv"></canvas>
+  <div class="stage-ring-deco">
+    <div class="s-ring sr1"></div>
+    <div class="s-ring sr2"></div>
+    <div class="s-base-glow"></div>
+  </div>
+  <div class="hud top-r">
+    <button class="pill pink" id="mute-2">🔊 關閉音樂</button>
+    <button class="pill" id="back-2">返回首頁</button>
+  </div>
+  <span class="shape-badge" id="shape-badge">✦ 星塵之心 · HEART</span>
+  <div class="local-tip" id="local-tip">直接開啟檔案時讀不到旋律，請用 VS Code 的 Live Server 開啟</div>
+  <div class="stage-np-card">
+    <div class="np-wave-icon"><span></span><span></span><span></span></div>
+    <div class="np-text-wrap">
+      <div class="np-title" id="np-title">STAY</div>
+      <div class="np-author" id="np-author">The Kid LAROI & Justin Bieber · 按住畫面拖曳可 360° 旋轉</div>
+    </div>
+    <div class="np-vol" id="np-vol">
+      <button class="np-vol-btn" id="np-vol-btn" aria-label="音量" title="音量（滾輪也可以調）">
+        <span class="nv-bars"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <div class="np-vol-pop">
+        <div class="nv-num" id="nv-num">80</div>
+        <div class="nv-track" id="nv-track"><div class="nv-fill" id="nv-fill"><b></b></div></div>
+        <button class="nv-mute" id="nv-mute">靜音</button>
+      </div>
+    </div>
+  </div>
+  <div class="wheel-panel">
+    <div class="wheel-head">
+      <div class="hud-title">星海迴響 <em>· Nebula Echo</em></div>
+      <div class="wheel-sub-row">
+        <div class="wheel-btns">
+          <button class="manage-btn" id="toggle-manage">✎ 管理</button>
+          <button class="add-btn" id="toggle-add">+ 匯入 MP3</button>
+        </div>
+        <span class="wheel-tip">滾動切換 · 點歌曲進入共振星港</span>
+      </div>
+    </div>
+    <div class="add-form" id="add-form">
+      <label class="file-label" for="in-file">
+        <span id="file-label-text">📁 點擊選擇本地 MP3 / 音樂檔</span>
+        <input id="in-file" type="file" accept="audio/*">
+      </label>
+      <input id="in-name" type="text" placeholder="曲目名稱（選填，預設為檔名）">
+      <input id="in-author" type="text" placeholder="作者 / 演奏者（選填，填了比較容易找到歌詞）">
+      <label class="file-label lrc-label" for="in-lrc">
+        <span id="lrc-label-text">🎤 歌詞檔 .lrc（選填，沒有會自動上網找）</span>
+        <input id="in-lrc" type="file" accept=".lrc,.txt,text/plain">
+      </label>
+      <div class="form-row">
+        <select id="in-shape">
+          <option value="heart">粒子形態：星塵之心</option>
+          <option value="flower">粒子形態：星雲蓮花</option>
+          <option value="dawn">粒子形態：破曉日冕</option>
+          <option value="compass">粒子形態：北極星羅盤</option>
+          <option value="comet">粒子形態：雙子彗星</option>
+          <option value="crystal">粒子形態：水晶稜鏡</option>
+          <option value="koi">粒子形態：雙魚戲水</option>
+          <option value="summer">粒子形態：盛夏烈陽</option>
+        </select>
+        <button class="save-btn" id="save-song">匯入並播放</button>
+      </div>
+    </div>
+    <div class="wheel-box" id="wheel-box">
+      <div class="wheel-arc-guide"></div>
+      <div id="wheel-list"></div>
+    </div>
+  </div>
+</div>
+<section id="third" aria-label="共振星港">
+  <div class="t-bg"></div>
+  <div id="reso-stage"></div>
+  <div class="t-vignette"></div>
+  <header class="t-top">
+    <div class="t-brand">
+      <span class="t-tag">DIMENSION 03 · RESONANCE HARBOR</span>
+      <div class="t-title">共振星港 <em>Resonance</em></div>
+    </div>
+    <button class="pill" id="t-back">← 返回星海</button>
+  </header>
+  <div class="t-song">
+    <div class="t-orb" id="t-orb"><i></i></div>
+    <div class="t-song-main">
+      <div class="t-shape" id="t-shape"></div>
+      <div class="t-song-name" id="t-name"></div>
+      <div class="t-song-artist" id="t-artist"></div>
+    </div>
+    <div class="t-progress" id="t-progress" title="點一下跳到這個位置"><div class="t-progress-fill" id="t-prog"><b></b></div></div>
+    <div class="t-row">
+      <span class="t-time" id="t-time">00:00 / 00:00</span>
+      <div class="t-ctrl">
+        <button id="t-prev" aria-label="上一首">⏮</button>
+        <button id="t-play" aria-label="播放 / 暫停">⏸</button>
+        <button id="t-next" aria-label="下一首">⏭</button>
+      </div>
+    </div>
+    <div class="vol t-vol" data-vol title="音量（滾輪也可以調）">
+      <button class="vol-ico" aria-label="靜音 / 恢復">🔊</button>
+      <input class="vol-range" type="range" min="0" max="100" value="80" aria-label="音量">
+      <span class="vol-num">80</span>
+    </div>
+  </div>
+  <div class="t-meters" id="t-meters">
+    <div class="t-meter" data-k="bass"><span class="t-m-label">BASS</span><span class="t-m-val">0.0</span><div class="t-m-track"><div class="t-m-fill"></div></div></div>
+    <div class="t-meter" data-k="mid"><span class="t-m-label">MID</span><span class="t-m-val">0.0</span><div class="t-m-track"><div class="t-m-fill"></div></div></div>
+    <div class="t-meter" data-k="treble"><span class="t-m-label">TREBLE</span><span class="t-m-val">0.0</span><div class="t-m-track"><div class="t-m-fill"></div></div></div>
+    <div class="t-meter" data-k="vocal"><span class="t-m-label">VOCAL</span><span class="t-m-val">0.0</span><div class="t-m-track"><div class="t-m-fill"></div></div></div>
+  </div>
+  <div class="t-lyrics" id="t-lyrics">
+    <div class="t-l-view"><div class="t-l-list" id="t-l-list"></div></div>
+    <div class="t-status" id="t-status"></div>
+    <div class="t-l-tools" id="t-l-tools">
+      <button id="t-l-early" title="歌詞太慢：提早顯示（鍵盤 [ ）">◀ 提早</button>
+      <span id="t-l-off">歌詞時間 ±0.0 秒</span>
+      <button id="t-l-late" title="歌詞太快：延後顯示（鍵盤 ] ）">延後 ▶</button>
+    </div>
+  </div>
+  <div class="t-tip" id="t-tip"><span id="t-tip-hz">—</span><em id="t-tip-lv">0</em></div>
+  <div class="t-menu" id="t-menu">
+    <button class="tm-trigger" id="tm-trigger" aria-label="開啟選單" title="選單"><span></span><span></span><span></span></button>
+    <div class="tm-rail">
+      <button class="tm-orb" data-p="mode" style="--d:0"><i>◉</i><b>模式</b></button>
+      <button class="tm-orb" data-p="look" style="--d:1"><i>◈</i><b>外觀</b></button>
+      <button class="tm-orb" data-p="cam" style="--d:2"><i>⟳</i><b>鏡頭</b></button>
+      <button class="tm-orb" data-p="tool" style="--d:3"><i>▣</i><b>工具</b></button>
+    </div>
+    <div class="tm-panel" id="tm-panel">
+      <div class="tm-head"><span id="tm-title">MODE</span><em id="tm-sub">觀看模式</em></div>
+      <div class="tm-list" data-p="mode" data-title="MODE" data-sub="觀看模式">
+        <button class="tm-item on" data-v="spectrum"><i>◉</i><span><b>頻譜</b><small>中心低音、外圈高音</small></span><kbd>1</kbd></button>
+        <button class="tm-item" data-v="ripple"><i>◎</i><span><b>漣漪</b><small>能量一圈圈往外傳</small></span><kbd>2</kbd></button>
+        <button class="tm-item" data-v="stars"><i>✦</i><span><b>星塵</b><small>壓低晶柱，像星空閃爍</small></span><kbd>3</kbd></button>
+      </div>
+      <div class="tm-list" data-p="look" data-title="APPEARANCE" data-sub="外觀">
+        <button class="tm-item on" data-c="multi"><i>◈</i><span><b>多彩</b><small>代表色為主，夾雜兩種配色</small></span></button>
+        <button class="tm-item" data-c="mono"><i>●</i><span><b>單色</b><small>只用這首歌的代表色</small></span></button>
+      </div>
+      <div class="tm-list" data-p="cam" data-title="CAMERA" data-sub="鏡頭">
+        <button class="tm-item" id="t-cruise"><i>⟳</i><span><b>自動巡航</b><small>鏡頭自己繞著星港移動</small></span><em class="tm-sw"></em></button>
+        <button class="tm-item" id="t-reset"><i>⌖</i><span><b>重設視角</b><small>回到原本的角度與距離</small></span></button>
+      </div>
+      <div class="tm-list" data-p="tool" data-title="TOOLS" data-sub="工具">
+        <button class="tm-item" id="t-shot"><i>▣</i><span><b>截圖</b><small>把目前畫面存成 PNG</small></span></button>
+        <button class="tm-item" id="t-full"><i>⛶</i><span><b>全螢幕</b><small>只放大星港這一頁</small></span><em class="tm-sw"></em></button>
+      </div>
+    </div>
+  </div>
+  <div class="t-toast" id="t-toast"></div>
+  <div class="t-hint">移動 觸碰晶柱 · 點擊 共振波 · 拖曳 旋轉 · 滾輪 縮放</div>
+</section>
+<div class="reso-modal" id="reso-modal" aria-hidden="true">
+  <div class="rm-card" role="dialog" aria-labelledby="rm-title">
+    <div class="rm-orb" id="rm-orb"><i></i></div>
+    <div class="rm-tag">DIMENSION 03 · RESONANCE HARBOR</div>
+    <div class="rm-title" id="rm-title">是否前往共振星港？</div>
+    <div class="rm-song"><b id="rm-name"></b><span id="rm-artist"></span></div>
+    <div class="rm-msg" id="rm-msg"></div>
+    <div class="rm-btns">
+      <button class="rm-btn" id="rm-no">留在星海</button>
+      <button class="rm-btn rm-go" id="rm-yes">前往星港 →</button>
+    </div>
+  </div>
+</div>
+<audio id="bg-audio" loop preload="auto"></audio>
+<script src="script.js?v=25"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script src="third.js?v=25"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
